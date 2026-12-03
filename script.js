@@ -16,6 +16,10 @@ function applyFilters(category = 'all') {
     card.hidden = !(matchesCategory && matchesSearch);
   });
 }
+menuSearch.addEventListener('input', () => {
+  const activeButton = document.querySelector('.filter-button.is-active');
+  applyFilters(activeButton?.dataset.filter || 'all');
+});
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const selectedCategory = button.dataset.filter;
