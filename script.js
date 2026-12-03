@@ -1,7 +1,21 @@
 // تصفية أطباق القائمة حسب الصنف
 const filterButtons = document.querySelectorAll('.filter-button');
 const dishCards = document.querySelectorAll('.dish-card');
+const menuSearch = document.getElementById('menuSearch');
 
+function applyFilters(category = 'all') {
+  const search = menuSearch.value.trim().toLowerCase();
+
+  dishCards.forEach((card) => {
+    const matchesCategory =
+      category === 'all' || card.dataset.category === category;
+
+    const matchesSearch =
+      card.textContent.toLowerCase().includes(search);
+
+    card.hidden = !(matchesCategory && matchesSearch);
+  });
+}
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const selectedCategory = button.dataset.filter;
