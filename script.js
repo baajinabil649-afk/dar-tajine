@@ -5,16 +5,7 @@ const menuSearch = document.getElementById('menuSearch');
 
 function applyFilters(category = 'all') {
   const search = menuSearch.value.trim().toLowerCase();
-
-  dishCards.forEach((card) => {
-    const matchesCategory =
-      category === 'all' || card.dataset.category === category;
-
-    const matchesSearch =
-      card.textContent.toLowerCase().includes(search);
-
-    card.hidden = !(matchesCategory && matchesSearch);
-  });
+  applyFilters(selectedCategory);
 }
 menuSearch.addEventListener('input', () => {
   const activeButton = document.querySelector('.filter-button.is-active');
